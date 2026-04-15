@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Desktop Synth</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Custom Title Bar -->
+    <div class="title-bar">
+      <div class="title-bar-left">
+      </div>
+      <div class="title-bar-center">
+        <span class="window-title">🎹 Desktop Synth</span>
+      </div>
+      <div class="title-bar-right"></div>
+    </div>
+
+    <div id="piano">
+      <div class="controls">
+        <div class="control-group">
+          <label>Waveform:</label>
+          <div class="waveform-selector">
+            <input type="radio" id="sine" name="waveform" value="sine" checked>
+            <label for="sine" class="waveform-option">
+              <span class="waveform-name">SINE</span>
+              <svg class="waveform-visual" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,20 Q25,5 50,20 T100,20" stroke="#FFD700" stroke-width="2" fill="none"/>
+              </svg>
+            </label>
+            
+            <input type="radio" id="square" name="waveform" value="square">
+            <label for="square" class="waveform-option">
+              <span class="waveform-name">SQUARE</span>
+              <svg class="waveform-visual" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,30 L0,10 L25,10 L25,30 L50,30 L50,10 L75,10 L75,30 L100,30" stroke="#FFD700" stroke-width="2" fill="none"/>
+              </svg>
+            </label>
+            
+            <input type="radio" id="sawtooth" name="waveform" value="sawtooth">
+            <label for="sawtooth" class="waveform-option">
+              <span class="waveform-name">SAW</span>
+              <svg class="waveform-visual" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,30 L25,10 L25,30 L50,10 L50,30 L75,10 L75,30 L100,10" stroke="#FFD700" stroke-width="2" fill="none"/>
+              </svg>
+            </label>
+            
+            <input type="radio" id="triangle" name="waveform" value="triangle">
+            <label for="triangle" class="waveform-option">
+              <span class="waveform-name">TRI</span>
+              <svg class="waveform-visual" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,30 L25,10 L50,30 L75,10 L100,30" stroke="#FFD700" stroke-width="2" fill="none"/>
+              </svg>
+            </label>
+          </div>
+          
+          <div class="volume-velocity-container">
+            <div class="volume-control">
+              <label for="master-volume">Volume:</label>
+              <input type="range" id="master-volume" min="0" max="1" step="0.01" value="0.3">
+            </div>
+            
+            <div class="velocity-control">
+              <label for="velocity-toggle">Velocity:</label>
+              <input type="checkbox" id="velocity-toggle" checked>
+              <label for="velocity-toggle" class="toggle-label">ON</label>
+            </div>
+            
+            <div class="vibrato-control">
+              <label for="vibrato-toggle">Vibrato:</label>
+              <input type="checkbox" id="vibrato-toggle">
+              <label for="vibrato-toggle" class="toggle-label">OFF</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- MIDI status removed, LED will be inside key container -->
+      </div>
+      
+      <div class="synth-controls-container">
+        <div class="pitch-wheel-container">
+          <div class="pitch-wheel" id="pitch-wheel">
+            <div class="pitch-wheel-slot">
+              <div class="pitch-wheel-handle" id="pitch-wheel-handle"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div id="key-container">
+          <div class="midi-label-container">
+            <span class="midi-label">MIDI</span>
+            <div id="midi-led-indicator" class="midi-led-indicator"></div>
+          </div>
+        <!-- White keys with black keys positioned correctly between them -->
+        <div class="key-wrapper">
+          <button id="play do" class="white-key" data-note="C4">C</button>
+          <button id="play do#" class="black-key" data-note="C#4">C#</button>
+        </div>
+        <div class="key-wrapper">
+          <button id="play re" class="white-key" data-note="D4">D</button>
+          <button id="play re#" class="black-key" data-note="D#4">D#</button>
+        </div>
+        <div class="key-wrapper">
+          <button id="play mi" class="white-key" data-note="E4">E</button>
+        </div>
+        <div class="key-wrapper">
+          <button id="play fa" class="white-key" data-note="F4">F</button>
+          <button id="play fa#" class="black-key" data-note="F#4">F#</button>
+        </div>
+        <div class="key-wrapper">
+          <button id="play sol" class="white-key" data-note="G4">G</button>
+          <button id="play sol#" class="black-key" data-note="G#4">G#</button>
+        </div>
+        <div class="key-wrapper">
+          <button id="play la" class="white-key" data-note="A4">A</button>
+          <button id="play la#" class="black-key" data-note="A#4">A#</button>
+        </div>
+        <div class="key-wrapper">
+          <button id="play ti" class="white-key" data-note="B4">B</button>
+        </div>
+        <div class="key-wrapper">
+          <button id="play do2" class="white-key" data-note="C5">C</button>
+        </div>
+      </div>
+      
+      <!-- ADSR Controls -->
+      <div id="adsr-container">
+        <div class="adsr-label">ENVELOPE</div>
+        <div class="adsr-controls">
+          <div class="adsr-control">
+            <label for="attack">ATTACK</label>
+            <input type="range" id="attack" min="0.01" max="2" step="0.01" value="0.1">
+            <span id="attack-value">0.1s</span>
+          </div>
+          <div class="adsr-control">
+            <label for="decay">DECAY</label>
+            <input type="range" id="decay" min="0.01" max="2" step="0.01" value="0.2">
+            <span id="decay-value">0.2s</span>
+          </div>
+          <div class="adsr-control">
+            <label for="sustain">SUSTAIN</label>
+            <input type="range" id="sustain" min="0" max="1" step="0.01" value="0.5">
+            <span id="sustain-value">0.5</span>
+          </div>
+          <div class="adsr-control">
+            <label for="release">RELEASE</label>
+            <input type="range" id="release" min="0.01" max="3" step="0.01" value="0.5">
+            <span id="release-value">0.5s</span>
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
